@@ -174,7 +174,9 @@ create or replace function public.protect_profile_privileges()
 returns trigger language plpgsql security definer set search_path = public
 as $$
 begin
-  if not public.is_platform_admin() then
+  -- Allow trusted SQL-editor/service-role bootstrap when no end-user JWT is present.
+  -- Authenticated non-admin users cannot change their own platform-admin flag.
+  if auth.uid() is not null and not public.is_platform_admin() then
     new.is_platform_admin := old.is_platform_admin;
   end if;
   new.updated_at := now();
