@@ -27,7 +27,7 @@ export default async function InventoryPage() {
   <header className="admin-header"><div><span className="eyebrow">إدارة المخزون</span><h1>المخازن والأصناف</h1><p>{companyName} · {branchName} — أرصدة محسوبة من الحركات المسجلة</p></div><a href="/">العودة للوحة التحكم</a></header>
   {!branchId ? <section className="admin-panel"><h2>لا توجد عضوية فرع نشطة</h2><p className="empty-state">يلزم ربط حسابك بفرع قبل استخدام المخازن. إذا كنت قد نفذت أمر الربط، تحقق من جدول branch_memberships في Supabase.</p></section> : <>
   <div className="admin-columns">
-   <section className="admin-panel"><div className="panel-title"><PackagePlus/><div><h2>إضافة صنف</h2><p>مثل الذرة وكسب عباد الشمس والصويا</p></div></div>
+   <section className="admin-panel" id="items"><div className="panel-title"><PackagePlus/><div><h2>إضافة صنف</h2><p>مثل الذرة وكسب عباد الشمس والصويا</p></div></div>
     <form action={createItem} className="admin-form"><input type="hidden" name="company_id" value={companyId}/><input type="hidden" name="branch_id" value={branchId}/>
      <label>كود الصنف<input name="sku" required minLength={2} placeholder="CORN-001" dir="ltr"/></label>
      <label>اسم الصنف<input name="name" required minLength={2} placeholder="ذرة صفراء"/></label>
@@ -44,7 +44,7 @@ export default async function InventoryPage() {
     <div className="data-list"><h3>المخازن ({warehouses?.length??0})</h3>{(warehouses??[]).map(w=><div className="data-row" key={w.id}><div><b>{w.name}</b><small>{w.code}</small></div><span className="state-active">نشط</span></div>)}</div>
    </section>
   </div>
-  <section className="admin-panel" style={{marginTop:18}}><div className="panel-title"><ArrowDownToLine/><div><h2>تسجيل حركة مخزنية</h2><p>استلام أو صرف — الرصيد يتحدث تلقائياً من سجل الحركات</p></div></div>
+  <section className="admin-panel" style={{marginTop:18}} id="movements"><div className="panel-title"><ArrowDownToLine/><div><h2>تسجيل حركة مخزنية</h2><p>استلام أو صرف — الرصيد يتحدث تلقائياً من سجل الحركات</p></div></div>
    <form action={createMovement} className="admin-form inventory-movement-form"><input type="hidden" name="branch_id" value={branchId}/>
     <label>نوع الحركة<select name="movement_type"><option value="receipt">استلام وارد</option><option value="issue">صرف</option></select></label>
     <label>المخزن<select name="warehouse_id" required defaultValue=""><option value="" disabled>اختر المخزن</option>{(warehouses??[]).map(w=><option key={w.id} value={w.id}>{w.name}</option>)}</select></label>
