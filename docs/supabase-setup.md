@@ -31,3 +31,17 @@ update public.profiles set is_platform_admin = true where id = 'AUTH_USER_UUID';
 
 ## 6. حدود التحقق
 لم يتم ربط مشروع Supabase فعلي بعد ولم تُطبق migration على قاعدة حقيقية. لا تعتبر النظام جاهزاً للإنتاج قبل إعداد متغيرات البيئة، تطبيق migration، تشغيل الاختبارات والتحقق من عزل الفروع.
+
+## 7) إضافة أول عضوية لفرع
+بعد إنشاء الشركة والفرع من شاشة الإدارة، أضف المستخدم إلى الفرع من SQL Editor. استبدل القيم التالية بالمعرّفات الفعلية:
+```sql
+insert into public.branch_memberships(user_id, company_id, branch_id, role_key)
+values (
+  'AUTH_USER_UUID',
+  'COMPANY_UUID',
+  'BRANCH_UUID',
+  'company_admin'
+);
+```
+الأدوار المدعومة: company_admin, branch_manager, operations_officer, warehouse_manager, warehouse_keeper, fleet_officer, weighbridge_operator, quality_officer, accountant, auditor, viewer.
+لا تمنح company_admin إلا لمسؤول موثوق. واجهة دعوة المستخدمين وتعيين الأدوار ستُبنى لاحقاً عبر خادم موثوق.
