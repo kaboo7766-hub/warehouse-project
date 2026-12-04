@@ -47,15 +47,15 @@ export default async function OperationsPage() {
     <label>السيارة<select name="vehicle_id" required defaultValue=""><option value="" disabled>اختر السيارة</option>{(vehicles??[]).filter(v=>v.status!=="inactive").map(v=><option key={v.id} value={v.id}>{v.plate_no}</option>)}</select></label>
     <label>السائق<select name="driver_id" required defaultValue=""><option value="" disabled>اختر السائق</option>{(drivers??[]).filter(d=>d.is_active).map(d=><option key={d.id} value={d.id}>{d.full_name}</option>)}</select></label>
     <label>عدد النقلات<input type="number" name="trip_count" min="1" max="100" defaultValue="1" required/></label>
-    <label>نوع الحمولة<input name="cargo_type" placeholder="ذرة / كسب عباد الشمس / صويا"/></label>
+    <label id="cargo">نوع الحمولة<input name="cargo_type" placeholder="ذرة / كسب عباد الشمس / صويا"/></label>
     <label>من<input name="origin" placeholder="مكان التحميل"/></label>
     <label>إلى<input name="destination" placeholder="مكان التفريغ"/></label>
-    <label>الوزن الصافي بالطن<input name="net_weight_ton" type="number" min="0" step="0.001"/></label>
+    <label id="bills">الوزن الصافي بالطن<input name="net_weight_ton" type="number" min="0" step="0.001"/></label>
     <label>رقم البوليصة<input name="bill_of_lading_no"/></label>
     <button type="submit" disabled={!drivers?.length||!vehicles?.length}>حفظ واعتماد التشغيل</button>
    </form>
   </section>
-  <section className="admin-panel" style={{marginTop:18}}><div className="panel-title"><CalendarDays/><div><h2>حضور السائقين والنقلات</h2><p>الحضور = أيام التشغيل المعتمدة، والنقلات أسبوعياً وشهرياً.</p></div></div>
+  <section className="admin-panel" style={{marginTop:18}} id="driver-summary"><div className="panel-title"><CalendarDays/><div><h2>حضور السائقين والنقلات</h2><p>الحضور = أيام التشغيل المعتمدة، والنقلات أسبوعياً وشهرياً.</p></div></div>
    <div className="data-list">{(summary??[]).map(s=><div className="data-row" key={s.driver_id}><div><b>{s.full_name}</b><small>أيام الحضور: {s.attendance_days}</small></div><strong>الأسبوع: {s.trips_this_week} · الشهر: {s.trips_this_month}</strong></div>)}{!summary?.length&&<p className="empty-state">ستظهر إحصائيات السائق بعد تسجيل أول تشغيل.</p>}</div>
   </section>
   <section className="admin-panel" style={{marginTop:18}}><h2>سجل التشغيل الأخير</h2><div className="data-list">{(ops??[]).map(o=><div className="data-row" key={o.id}><div><b>{(o.drivers as any)?.full_name} · {(o.vehicles as any)?.plate_no}</b><small>{o.operation_date} · {o.shift==="night"?"ليلي":"نهاري"} · {o.origin||"—"} ← {o.destination||"—"} · {o.bill_of_lading_no||"بدون بوليصة"}</small></div><strong>{o.trip_count} نقلة · {o.net_weight_ton??"—"} طن</strong></div>)}{!ops?.length&&<p className="empty-state">لا توجد سجلات تشغيل حتى الآن.</p>}</div></section>
