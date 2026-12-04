@@ -1,5 +1,6 @@
 import { signIn } from "@/app/auth/actions";
 import { Boxes, ShieldCheck } from "lucide-react";
+import PasswordField from "./password-field";
 type Props = { searchParams: Promise<{ error?: string; next?: string }> };
 export default async function LoginPage({ searchParams }: Props) {
   const params = await searchParams;
@@ -12,7 +13,7 @@ export default async function LoginPage({ searchParams }: Props) {
     <form action={signIn} className="auth-form">
       <input type="hidden" name="next" value={params.next ?? "/"}/>
       <label htmlFor="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autoComplete="username" required placeholder="name@company.com" dir="ltr"/>
-      <label htmlFor="password">كلمة المرور</label><input id="password" name="password" type="password" autoComplete="current-password" required placeholder="أدخل كلمة المرور" dir="ltr"/>
+      <label htmlFor="password">كلمة المرور</label><PasswordField/>
       <button type="submit">تسجيل الدخول</button>
     </form>
     <div className="auth-foot"><ShieldCheck size={16}/> الدخول متاح للمستخدمين الذين تتم دعوتهم بواسطة مسؤول النظام.</div>
