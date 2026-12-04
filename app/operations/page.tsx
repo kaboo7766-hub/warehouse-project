@@ -31,11 +31,11 @@ export default async function OperationsPage() {
    <article className="metric-card"><div className="metric-top">سجلات التشغيل <ClipboardList/></div><strong className="metric-value">{(ops??[]).length}</strong></article>
   </div>
   <div className="admin-columns">
-   <section className="admin-panel"><div className="panel-title"><Users/><div><h2>إضافة سائق</h2><p>ملف السائقين التابعين للفرع</p></div></div>
+   <section className="admin-panel" id="drivers"><div className="panel-title"><Users/><div><h2>إضافة سائق</h2><p>ملف السائقين التابعين للفرع</p></div></div>
     <form action={addDriver} className="admin-form"><input type="hidden" name="branch_id" value={branchId}/><label>كود السائق<input name="driver_code" required minLength={2} placeholder="DRV-001" dir="ltr"/></label><label>اسم السائق<input name="full_name" required minLength={3}/></label><label>رقم الهاتف<input name="phone" inputMode="tel" dir="ltr"/></label><button type="submit"><Plus size={16}/> حفظ السائق</button></form>
     <div className="data-list"><h3>السائقون ({drivers?.length??0})</h3>{(drivers??[]).map(d=><div className="data-row" key={d.id}><div><b>{d.full_name}</b><small>{d.driver_code} · {d.phone||"بدون هاتف"}</small></div><span className={d.is_active?"state-active":"state-off"}>{d.is_active?"نشط":"متوقف"}</span></div>)}{!drivers?.length&&<p className="empty-state">أضف أول سائق للبدء.</p>}</div>
    </section>
-   <section className="admin-panel"><div className="panel-title"><Truck/><div><h2>إضافة سيارة</h2><p>تعريف سيارات ومركبات الفرع</p></div></div>
+   <section className="admin-panel" id="vehicles"><div className="panel-title"><Truck/><div><h2>إضافة سيارة</h2><p>تعريف سيارات ومركبات الفرع</p></div></div>
     <form action={addVehicle} className="admin-form"><input type="hidden" name="branch_id" value={branchId}/><label>رقم اللوحة<input name="plate_no" required minLength={3}/></label><label>نوع المركبة<select name="vehicle_type"><option value="truck">شاحنة</option><option value="tractor">جرار</option><option value="trailer">مقطورة</option><option value="pickup">نصف نقل</option><option value="other">أخرى</option></select></label><label>الحمولة بالطن<input name="capacity_ton" type="number" min="0.1" step="0.1" placeholder="مثال 40"/></label><button type="submit"><Plus size={16}/> حفظ السيارة</button></form>
     <div className="data-list"><h3>السيارات ({vehicles?.length??0})</h3>{(vehicles??[]).map(v=><div className="data-row" key={v.id}><div><b>{v.plate_no}</b><small>{v.vehicle_type} · {v.capacity_ton??"—"} طن</small></div><span className="state-active">{v.status==="available"?"متاحة":v.status}</span></div>)}{!vehicles?.length&&<p className="empty-state">أضف أول سيارة للبدء.</p>}</div>
    </section>
