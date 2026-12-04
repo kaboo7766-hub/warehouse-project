@@ -19,3 +19,29 @@
 .password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#6b7f8d;display:grid;place-items:center;cursor:pointer}
 .password-toggle:hover{background:#edf7f7;color:#087f79}
 .password-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* Shared company profile */
+.company-profile-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;margin-bottom:18px;background:#eaf7f6;border:1px solid #cdebe8;border-radius:15px}
+.company-profile-banner>div{display:flex;align-items:center;gap:12px;color:#087f79}
+.company-profile-banner b,.company-profile-banner span{display:block}
+.company-profile-banner b{font-size:15px;color:var(--navy)}
+.company-profile-banner span{font-size:10px;color:#66858a;margin-top:3px}
+.company-profile-banner .profile-visibility{padding:7px 11px;background:#fff;border-radius:30px;color:#16847d;white-space:nowrap}
+.company-profile-panel{max-width:1000px}
+.company-profile-form{gap:14px}
+.company-profile-form textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #dce5eb;border-radius:10px;padding:12px;font:inherit;font-size:12px;line-height:1.9;color:var(--ink)}
+.company-profile-form textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #16a6a11a}
+.company-profile-form input[readonly],.company-profile-form textarea[readonly]{background:#f7f9fa;color:#526676}
+.company-profile-form label{display:grid;gap:6px}
+.profile-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.company-logo-editor{display:flex;align-items:center;gap:16px;padding:4px 0 12px}
+.company-logo-editor img,.company-logo-placeholder{width:104px;height:104px;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#f7fafb;padding:8px}
+.company-logo-placeholder{display:grid;place-items:center;text-align:center;color:#91a0aa;font-size:10px}
+.logo-upload-button{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 14px;background:#eaf7f6;color:#087f79;border-radius:9px;cursor:pointer;font-size:11px!important}
+.logo-upload-button input{display:none}
+.form-error{color:#b33b32;background:#fff0ee;border:1px solid #ffd2cc;border-radius:9px;padding:10px;font-size:11px}
+.company-contact-preview{display:flex;flex-wrap:wrap;gap:18px;padding:15px 4px;color:#607486;font-size:11px}
+.company-contact-preview>div{display:flex;align-items:center;gap:7px}
+.company-contact-preview svg{color:var(--teal)}
+.company-contact-preview a{color:#087f79}
+@media(max-width:600px){.company-profile-banner{align-items:flex-start;flex-direction:column}.profile-fields-grid{grid-template-columns:1fr}.company-logo-editor{align-items:flex-start;flex-direction:column}}
