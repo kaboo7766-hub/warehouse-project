@@ -128,7 +128,21 @@ export async function createMovement(formData: FormData) {
   };
   if (movementDate) payload.movement_date = movementDate;
 
-  const { error } = await supabase.from("stock_movements").insert(payload);
-  if (error) throw new Error("تعذر تسجيل حركة المخزون: " + error.message);
+  if (movementType === "issue") {
+    const { error } = await supabase.rpc("issue_stock_atomic", {
+      p_branch_id: branchId,
+      p_warehouse_id: warehouseId,
+      p_item_id: itemId,
+      p_quantity: quantity,
+      p_reference_no: referenceNo || null,
+      p_counterparty: counterparty || null,
+      p_movement_date: movementDate || null,
+    });
+    if (error) throw new Error(error.message || "تعذر اعتماد الصرف والتحقق من الرصيد.");
+  } else {
+    const { error } = await supabase.from("stock_movements").insert(payload);
+    if (error) throw new Error("تعذر تسجيل حركة المخزون: " + error.message);
+  }
   revalidatePath("/inventory");
+  revalidatePath("/");
 }
