@@ -42,7 +42,6 @@ as $$
 declare
   v_line public.erp_purchase_order_lines%rowtype;
   v_order public.erp_purchase_orders%rowtype;
-  v_item_company uuid;
   v_balance numeric(18,4);
   v_new_received numeric(18,4);
 begin
@@ -58,6 +57,8 @@ begin
   if v_order.status not in ('approved','partially_received') then
     raise exception 'لا يمكن الاستلام إلا لأمر شراء معتمد.'; end if;
   if v_line.item_id is null then raise exception 'يجب ربط بند الشراء بصنف من دليل الأصناف أولاً.'; end if;
+  if not exists(select 1 from public.items i where i.id=v_line.item_id and i.company_id=v_order.company_id and i.is_active) then
+    raise exception 'الصنف غير نشط أو لا يتبع شركة أمر الشراء.'; end if;
   if not public.has_company_permission(v_order.company_id,'purchasing.approve')
      or not public.has_branch_permission(v_order.branch_id,'inventory.manage') then
     raise exception 'ليس لديك صلاحية اعتماد الاستلام وتحديث المخزون.'; end if;
@@ -66,6 +67,12 @@ begin
     raise exception 'المخزن غير نشط أو لا يتبع فرع أمر الشراء.'; end if;
 
   if exists(select 1 from public.stock_movements where source_operation_id=p_operation_id) then
+    if not exists(select 1 from public.stock_movements where source_operation_id=p_operation_id
+      and source_document_type='purchase_receipt' and source_document_id=v_order.id
+      and source_line_id=v_line.id and warehouse_id=p_warehouse_id and item_id=v_line.item_id
+      and movement_type='receipt' and quantity=p_quantity) then
+      raise exception 'رقم العملية مستخدم سابقاً لعملية استلام مختلفة.';
+    end if;
     select coalesce(sum(case when movement_type='receipt' then quantity when movement_type='issue' then -quantity else quantity*adjustment_effect end),0)
       into v_balance from public.stock_movements
       where warehouse_id=p_warehouse_id and item_id=v_line.item_id;
@@ -136,6 +143,8 @@ begin
   if v_order.status not in ('approved','partially_delivered') then
     raise exception 'لا يمكن التسليم إلا لأمر بيع معتمد.'; end if;
   if v_line.item_id is null then raise exception 'يجب ربط بند البيع بصنف من دليل الأصناف أولاً.'; end if;
+  if not exists(select 1 from public.items i where i.id=v_line.item_id and i.company_id=v_order.company_id and i.is_active) then
+    raise exception 'الصنف غير نشط أو لا يتبع شركة أمر البيع.'; end if;
   if not public.has_company_permission(v_order.company_id,'sales.approve')
      or not public.has_branch_permission(v_order.branch_id,'inventory.manage') then
     raise exception 'ليس لديك صلاحية اعتماد التسليم وتحديث المخزون.'; end if;
@@ -144,6 +153,12 @@ begin
     raise exception 'المخزن غير نشط أو لا يتبع فرع أمر البيع.'; end if;
 
   if exists(select 1 from public.stock_movements where source_operation_id=p_operation_id) then
+    if not exists(select 1 from public.stock_movements where source_operation_id=p_operation_id
+      and source_document_type='sales_delivery' and source_document_id=v_order.id
+      and source_line_id=v_line.id and warehouse_id=p_warehouse_id and item_id=v_line.item_id
+      and movement_type='issue' and quantity=p_quantity) then
+      raise exception 'رقم العملية مستخدم سابقاً لعملية تسليم مختلفة.';
+    end if;
     select coalesce(sum(case when movement_type='receipt' then quantity when movement_type='issue' then -quantity else quantity*adjustment_effect end),0)
       into v_balance from public.stock_movements
       where warehouse_id=p_warehouse_id and item_id=v_line.item_id;
