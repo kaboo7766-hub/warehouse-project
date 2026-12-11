@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ClipboardList, PackageCheck, ShoppingCart } from "lucide-react";
+import { ClipboardList, ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { approvePurchaseOrder, createPurchaseOrder, createSupplier, receivePurchaseOrderLine } from "./actions";
 
