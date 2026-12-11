@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "ERP Operations & Logistics",
+  "short_name": "ERP Logistics",
+  "description": "نظام إدارة التشغيل والمخازن والنقل واللوجستيات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#102a43",
+  "icons": []
+}
