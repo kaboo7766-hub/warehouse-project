@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ClipboardList, PackageCheck, ShoppingBag } from "lucide-react";
+import { ClipboardList, ShoppingBag } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { approveSalesOrder, createCustomer, createSalesOrder, deliverSalesOrderLine } from "./actions";
 const statusLabel:Record<string,string>={draft:"مسودة",approved:"معتمد",partially_delivered:"تسليم جزئي",delivered:"تم التسليم",invoiced:"مفوتر",submitted:"مرسل",rejected:"مرفوض",cancelled:"ملغي"};
