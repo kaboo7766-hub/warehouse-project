@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { ClipboardList, PackageCheck, ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { approvePurchaseOrder, createPurchaseOrder, receivePurchaseOrderLine } from "./actions";
+import { approvePurchaseOrder, createPurchaseOrder, createSupplier, receivePurchaseOrderLine } from "./actions";
 
 const statusLabel: Record<string,string> = {draft:"مسودة",approved:"معتمد",partially_received:"استلام جزئي",received:"مستلم بالكامل",submitted:"مرسل",rejected:"مرفوض",cancelled:"ملغي"};
 export default async function PurchasingPage({searchParams}:{searchParams:Promise<{created?:string}>}) {
@@ -19,7 +19,7 @@ export default async function PurchasingPage({searchParams}:{searchParams:Promis
  return <main className="admin-page">
   <header className="admin-header"><div><span className="eyebrow">إدارة المشتريات</span><h1>أوامر الشراء والاستلام</h1><p>{(scope.companies as any)?.name} · {(scope.branches as any)?.name}</p></div><a href="/">العودة للوحة التحكم</a></header>
   {params.created?<div className="notice"><b>تم إنشاء أمر الشراء كمسودة.</b><p>يلزم اعتماده قبل ترحيل الاستلام للمخزون.</p></div>:null}
-  <section className="admin-panel"><div className="panel-title"><ShoppingCart/><div><h2>إنشاء أمر شراء</h2><p>تسجيل مورد وصنف وكمية وسعر. يتم حساب الإجماليات تلقائياً.</p></div></div>
+  <section className="admin-panel"><div className="panel-title"><ShoppingCart/><div><h2>إضافة مورد</h2><p>تعريف المورد مرة واحدة لاستخدامه في أوامر الشراء.</p></div></div><form action={createSupplier} className="admin-form"><label>كود المورد<input name="supplier_code" required placeholder="SUP-001"/></label><label>اسم المورد<input name="legal_name" required placeholder="اسم الشركة أو المورد"/></label><label>رقم الهاتف<input name="phone" type="tel" placeholder="اختياري"/></label><button type="submit">حفظ المورد</button></form></section>\n  <section className="admin-panel" style={{marginTop:18}}><div className="panel-title"><ShoppingCart/><div><h2>إنشاء أمر شراء</h2><p>تسجيل مورد وصنف وكمية وسعر. يتم حساب الإجماليات تلقائياً.</p></div></div>
    {!suppliers?.length||!items?.length?<p className="empty-state">أضف موردًا وصنفًا نشطًا أولاً من بيانات الشركة والمخزون.</p>:
    <form action={createPurchaseOrder} className="admin-form">
     <label>رقم أمر الشراء<input name="document_no" required placeholder="PO-2026-001"/></label>
