@@ -1,5 +1,5 @@
 -- Accounting detail, order lines and sensitive employee-data separation.
-alter table public.erp_employees drop column if exists national_id_encrypted;
+-- Preserve any existing encrypted national-ID column and its data.
 
 create table if not exists public.erp_employee_sensitive (
   employee_id uuid primary key references public.erp_employees(id) on delete cascade,
