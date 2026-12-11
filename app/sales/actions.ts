@@ -26,7 +26,7 @@ export async function createSalesOrder(formData:FormData){
   supabase.from("items").select("id,name,unit").eq("company_id",scope.company_id).eq("is_active",true).in("id",lines.map(line=>line.itemId))
  ]);
  if(!customer||!items||items.length!==new Set(lines.map(line=>line.itemId)).size) throw new Error("العميل أو أحد الأصناف غير نشط أو لا يتبع الشركة.");
- const itemMap=new Map(items.map(item=>[item.id,item]));
+ const itemMap=new Map(items.map(item=>[item.id,item] as const));
  const {data:order,error}=await supabase.from("erp_sales_orders").insert({company_id:scope.company_id,branch_id:scope.branch_id,customer_id:customerId,document_no:documentNo,created_by:user.id}).select("id").single();
  if(error||!order) throw new Error("تعذر إنشاء أمر البيع: "+(error?.message||"خطأ غير معروف"));
  const rows=lines.map((line,index)=>{const item=itemMap.get(line.itemId)!;return {order_id:order.id,company_id:scope.company_id,line_no:index+1,item_id:item.id,item_description:item.name,quantity:line.quantity,unit_code:item.unit,unit_price:line.unitPrice,tax_rate:line.taxRate};});
