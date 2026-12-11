@@ -24,7 +24,7 @@ export default async function PurchasingPage({searchParams}:{searchParams:Promis
    <form action={createPurchaseOrder} className="admin-form">
     <label>رقم أمر الشراء<input name="document_no" required placeholder="PO-2026-001"/></label>
     <label>المورد<select name="supplier_id" required defaultValue=""><option value="" disabled>اختر المورد</option>{suppliers.map(x=><option key={x.id} value={x.id}>{x.legal_name} · {x.supplier_code}</option>)}</select></label>
-    <div className="order-lines"><h3>بنود أمر الشراء (حتى 20 صنفًا)</h3>
+    <div className="order-lines"><h3>بنود أمر الشراء (حتى 5 أصناف)</h3>
     {[1,2,3,4,5].map(row=><div className="order-line" key={row}><b>الصنف {row}</b>
       <label>الصنف<select name="item_id" required={row===1} defaultValue=""><option value="">اختر الصنف</option>{items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.sku}</option>)}</select></label>
       <label>الكمية<input name="quantity" type="number" min="0.0001" step="0.0001" required={row===1}/></label>
