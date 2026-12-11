@@ -25,11 +25,11 @@ export async function createPurchaseOrder(formData: FormData) {
   const notes = String(formData.get("notes") || "").trim();
   const lines = itemIds.map((itemId, index) => ({ itemId, quantity: Number(quantities[index]), unitPrice: Number(unitPrices[index]), taxRate: Number(taxRates[index] || 0) }))
     .filter(line => line.itemId);
-  if (!supplierId || !documentNo || lines.length === 0 || lines.length > 20 ||
+  if (!supplierId || !documentNo || lines.length === 0 || lines.length > 5 ||
       lines.some(line => !Number.isFinite(line.quantity) || line.quantity <= 0 ||
         !Number.isFinite(line.unitPrice) || line.unitPrice < 0 ||
         !Number.isFinite(line.taxRate) || line.taxRate < 0 || line.taxRate > 100))
-    throw new Error("راجع المورد ورقم الأمر، وأدخل صنفًا واحدًا على الأقل مع كمية وسعر وضريبة صحيحة (حتى 20 صنفًا).");
+    throw new Error("راجع المورد ورقم الأمر، وأدخل صنفًا واحدًا على الأقل مع كمية وسعر وضريبة صحيحة (حتى 5 أصناف).");
   const [{ data: supplier }, { data: items }] = await Promise.all([
     supabase.from("erp_suppliers").select("id").eq("id", supplierId).eq("company_id", scope.company_id).eq("is_active", true).maybeSingle(),
     supabase.from("items").select("id,name,unit").eq("company_id", scope.company_id).eq("is_active", true).in("id", lines.map(line => line.itemId))
