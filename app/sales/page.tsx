@@ -19,7 +19,7 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{cr
  {!customers?.length||!items?.length?<p className="empty-state">أضف عميلًا وصنفًا نشطًا أولاً.</p>:<form action={createSalesOrder} className="admin-form">
  <label>رقم أمر البيع<input name="document_no" required placeholder="SO-2026-001"/></label>
  <label>العميل<select name="customer_id" required defaultValue=""><option value="" disabled>اختر العميل</option>{customers.map(x=><option key={x.id} value={x.id}>{x.legal_name} · {x.customer_code}</option>)}</select></label>
- <div className="order-lines"><h3>بنود أمر البيع (حتى 20 صنفًا)</h3>
+ <div className="order-lines"><h3>بنود أمر البيع (حتى 5 أصناف)</h3>
  {[1,2,3,4,5].map(row=><div className="order-line" key={row}><b>الصنف {row}</b>
   <label>الصنف<select name="item_id" required={row===1} defaultValue=""><option value="">اختر الصنف</option>{items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.sku}</option>)}</select></label>
   <label>الكمية<input name="quantity" type="number" min="0.0001" step="0.0001" required={row===1}/></label>
