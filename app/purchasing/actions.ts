@@ -74,3 +74,14 @@ export async function receivePurchaseOrderLine(formData: FormData) {
   if (error) throw new Error("تعذر ترحيل الاستلام: " + error.message);
   revalidatePath("/purchasing"); revalidatePath("/inventory"); revalidatePath("/");
 }
+
+export async function createSupplier(formData: FormData) {
+ const {supabase,scope}=await context();
+ const supplier_code=String(formData.get("supplier_code")||"").trim().toUpperCase();
+ const legal_name=String(formData.get("legal_name")||"").trim();
+ const phone=String(formData.get("phone")||"").trim();
+ if(supplier_code.length<2||legal_name.length<2) throw new Error("أدخل كود المورد واسمه بصورة صحيحة.");
+ const {error}=await supabase.from("erp_suppliers").insert({company_id:scope.company_id,supplier_code,legal_name,phone:phone||null});
+ if(error) throw new Error("تعذر حفظ المورد: "+error.message);
+ revalidatePath("/purchasing");
+}
