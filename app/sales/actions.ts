@@ -40,3 +40,14 @@ export async function deliverSalesOrderLine(formData:FormData){
  if(error) throw new Error("تعذر ترحيل التسليم: "+error.message);
  revalidatePath("/sales"); revalidatePath("/inventory"); revalidatePath("/");
 }
+
+export async function createCustomer(formData:FormData){
+ const {supabase,scope}=await context();
+ const customer_code=String(formData.get("customer_code")||"").trim().toUpperCase();
+ const legal_name=String(formData.get("legal_name")||"").trim();
+ const phone=String(formData.get("phone")||"").trim();
+ if(customer_code.length<2||legal_name.length<2) throw new Error("أدخل كود العميل واسمه بصورة صحيحة.");
+ const {error}=await supabase.from("erp_customers").insert({company_id:scope.company_id,customer_code,legal_name,phone:phone||null});
+ if(error) throw new Error("تعذر حفظ العميل: "+error.message);
+ revalidatePath("/sales");
+}
