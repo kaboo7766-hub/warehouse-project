@@ -36,7 +36,7 @@ export async function createPurchaseOrder(formData: FormData) {
   ]);
   if (!supplier || !items || items.length !== new Set(lines.map(line => line.itemId)).size)
     throw new Error("المورد أو أحد الأصناف غير نشط أو لا يتبع الشركة.");
-  const itemMap = new Map(items.map(item => [item.id, item]));
+  const itemMap = new Map(items.map(item => [item.id, item] as const));
   const { data: order, error: orderError } = await supabase.from("erp_purchase_orders").insert({
     company_id: scope.company_id, branch_id: scope.branch_id, supplier_id: supplierId,
     document_no: documentNo, notes: notes || null, created_by: user.id
