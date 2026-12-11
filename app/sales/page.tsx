@@ -19,8 +19,13 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{cr
  {!customers?.length||!items?.length?<p className="empty-state">أضف عميلًا وصنفًا نشطًا أولاً.</p>:<form action={createSalesOrder} className="admin-form">
  <label>رقم أمر البيع<input name="document_no" required placeholder="SO-2026-001"/></label>
  <label>العميل<select name="customer_id" required defaultValue=""><option value="" disabled>اختر العميل</option>{customers.map(x=><option key={x.id} value={x.id}>{x.legal_name} · {x.customer_code}</option>)}</select></label>
- <label>الصنف<select name="item_id" required defaultValue=""><option value="" disabled>اختر الصنف</option>{items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.sku}</option>)}</select></label>
- <div className="profile-fields-grid"><label>الكمية<input name="quantity" type="number" min="0.0001" step="0.0001" required/></label><label>سعر الوحدة (جنيه)<input name="unit_price" type="number" min="0" step="0.01" required/></label><label>الضريبة %<input name="tax_rate" type="number" min="0" max="100" step="0.01" defaultValue="0"/></label></div>
+ <div className="order-lines"><h3>بنود أمر البيع (حتى 20 صنفًا)</h3>
+ {[1,2,3,4,5].map(row=><div className="order-line" key={row}><b>الصنف {row}</b>
+  <label>الصنف<select name="item_id" required={row===1} defaultValue=""><option value="">اختر الصنف</option>{items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.sku}</option>)}</select></label>
+  <label>الكمية<input name="quantity" type="number" min="0.0001" step="0.0001" required={row===1}/></label>
+  <label>سعر الوحدة (جنيه)<input name="unit_price" type="number" min="0" step="0.01" required={row===1}/></label>
+  <label>الضريبة %<input name="tax_rate" type="number" min="0" max="100" step="0.01" defaultValue="0"/></label>
+ </div>)}</div>
  <button type="submit">حفظ أمر البيع كمسودة</button></form>}</section>
  <section className="admin-panel" style={{marginTop:18}}><div className="panel-title"><ClipboardList/><div><h2>سجل أوامر البيع</h2><p>اعتماد الأمر ثم تسليم الكميات من المخزن، مع منع الصرف عند عدم كفاية الرصيد.</p></div></div>
  {!orders?.length?<p className="empty-state">لا توجد أوامر بيع حتى الآن.</p>:orders.map((o:any)=><article className="announcement-card" key={o.id}>
