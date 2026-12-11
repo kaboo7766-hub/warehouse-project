@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { ClipboardList, PackageCheck, ShoppingBag } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { approveSalesOrder, createSalesOrder, deliverSalesOrderLine } from "./actions";
+import { approveSalesOrder, createCustomer, createSalesOrder, deliverSalesOrderLine } from "./actions";
 const statusLabel:Record<string,string>={draft:"مسودة",approved:"معتمد",partially_delivered:"تسليم جزئي",delivered:"تم التسليم",invoiced:"مفوتر",submitted:"مرسل",rejected:"مرفوض",cancelled:"ملغي"};
 export default async function SalesPage({searchParams}:{searchParams:Promise<{created?:string}>}){
  const params=await searchParams; const supabase=await createClient(); const {data:{user}}=await supabase.auth.getUser(); if(!user) redirect("/login");
@@ -15,7 +15,7 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{cr
  ]);
  return <main className="admin-page"><header className="admin-header"><div><span className="eyebrow">إدارة المبيعات</span><h1>أوامر البيع والتسليم</h1><p>{(scope.companies as any)?.name} · {(scope.branches as any)?.name}</p></div><a href="/">العودة للوحة التحكم</a></header>
  {params.created?<div className="notice"><b>تم إنشاء أمر البيع كمسودة.</b><p>اعتمد الأمر أولاً قبل تسليم الأصناف وخصمها من المخزون.</p></div>:null}
- <section className="admin-panel"><div className="panel-title"><ShoppingBag/><div><h2>إنشاء أمر بيع</h2><p>تسجيل العميل والصنف والسعر. لا يتم خصم المخزون عند إنشاء المسودة.</p></div></div>
+ <section className="admin-panel"><div className="panel-title"><ShoppingBag/><div><h2>إضافة عميل</h2><p>تعريف العميل مرة واحدة لاستخدامه في أوامر البيع.</p></div></div><form action={createCustomer} className="admin-form"><label>كود العميل<input name="customer_code" required placeholder="CUS-001"/></label><label>اسم العميل<input name="legal_name" required placeholder="اسم العميل أو الشركة"/></label><label>رقم الهاتف<input name="phone" type="tel" placeholder="اختياري"/></label><button type="submit">حفظ العميل</button></form></section>\n <section className="admin-panel" style={{marginTop:18}}><div className="panel-title"><ShoppingBag/><div><h2>إنشاء أمر بيع</h2><p>تسجيل العميل والصنف والسعر. لا يتم خصم المخزون عند إنشاء المسودة.</p></div></div>
  {!customers?.length||!items?.length?<p className="empty-state">أضف عميلًا وصنفًا نشطًا أولاً.</p>:<form action={createSalesOrder} className="admin-form">
  <label>رقم أمر البيع<input name="document_no" required placeholder="SO-2026-001"/></label>
  <label>العميل<select name="customer_id" required defaultValue=""><option value="" disabled>اختر العميل</option>{customers.map(x=><option key={x.id} value={x.id}>{x.legal_name} · {x.customer_code}</option>)}</select></label>
